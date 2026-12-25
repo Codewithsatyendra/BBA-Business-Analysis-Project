@@ -1,0 +1,128 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finance Calculator</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #101827;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            background: #1e293b;
+            padding: 30px;
+            border-radius: 15px;
+            width: 320px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #38bdf8;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0 15px;
+            box-sizing: border-box;
+            border: none;
+            border-radius: 6px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #0ea5e9;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #0284c7;
+        }
+
+        #result {
+            margin-top: 20px;
+            line-height: 1.8;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Finance Calculator</h2>
+
+    <label>Buy Price (₹)</label>
+    <input type="number" id="buy" placeholder="Enter buy price">
+
+    <label>Sell Price (₹)</label>
+    <input type="number" id="sell" placeholder="Enter sell price">
+
+    <label>Quantity</label>
+    <input type="number" id="quantity" placeholder="Enter quantity">
+
+    <label>Trading Charges (₹)</label>
+    <input type="number" id="charges" placeholder="Enter charges">
+
+    <button onclick="calculate()">Calculate P&L</button>
+
+    <div id="result"></div>
+
+</div>
+
+<script>
+function calculate() {
+
+    let buy = Number(document.getElementById("buy").value);
+    let sell = Number(document.getElementById("sell").value);
+    let quantity = Number(document.getElementById("quantity").value);
+    let charges = Number(document.getElementById("charges").value);
+
+    if (buy <= 0 || sell <= 0 || quantity <= 0 || charges < 0 ||
+        document.getElementById("buy").value === "" ||
+        document.getElementById("sell").value === "" ||
+        document.getElementById("quantity").value === "" ||
+        document.getElementById("charges").value === "") {
+        document.getElementById("result").innerHTML =
+            "Please enter valid values.";
+        return;
+    }
+
+    let investment = buy * quantity;
+    let sellingValue = sell * quantity;
+    let grossProfit = sellingValue - investment;
+    let netProfit = grossProfit - charges;
+    let percentage = (netProfit / investment) * 100;
+
+    document.getElementById("result").innerHTML = `
+        <hr>
+        <h3>Trading Report</h3>
+        Investment: ₹${investment.toFixed(2)}<br>
+        Selling Value: ₹${sellingValue.toFixed(2)}<br>
+        Gross P&L: ₹${grossProfit.toFixed(2)}<br>
+        Charges: ₹${charges.toFixed(2)}<br>
+        <b>Net P&L: ₹${netProfit.toFixed(2)}</b><br>
+        Return: ${percentage.toFixed(2)}%<br>
+        <b>Status: ${netProfit > 0 ? "PROFIT" :
+        netProfit < 0 ? "LOSS" : "BREAK EVEN"}</b>
+    `;
+}
+</script>
+
+</body>
+</html>
